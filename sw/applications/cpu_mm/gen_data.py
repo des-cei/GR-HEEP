@@ -17,9 +17,9 @@ def matmul(A, B, M, K, N):
 
 
 DTYPE_INFO = {
-    "int8":  {"bits":  8, "ctype": "int8_t",  "macro": "STRELA_MM_DTYPE_INT8",  "id": 1},
-    "int16": {"bits": 16, "ctype": "int16_t", "macro": "STRELA_MM_DTYPE_INT16", "id": 2},
-    "int32": {"bits": 32, "ctype": "int32_t", "macro": "STRELA_MM_DTYPE_INT32", "id": 4},
+    "int8":  {"bits":  8, "ctype": "int8_t",  "macro": "STRELA_V2_MM_DTYPE_INT8",  "id": 1},
+    "int16": {"bits": 16, "ctype": "int16_t", "macro": "STRELA_V2_MM_DTYPE_INT16", "id": 2},
+    "int32": {"bits": 32, "ctype": "int32_t", "macro": "STRELA_V2_MM_DTYPE_INT32", "id": 4},
 }
 
 
@@ -136,29 +136,29 @@ Modes:
     # Header output
     print("#include <stdint.h>")
     print("")
-    print(f"#define STRELA_MM_DTYPE_INT8  1")
-    print(f"#define STRELA_MM_DTYPE_INT16 2")
-    print(f"#define STRELA_MM_DTYPE_INT32 4")
-    print(f"#define STRELA_MM_DTYPE {info['macro']}")
+    print(f"#define STRELA_V2_MM_DTYPE_INT8  1")
+    print(f"#define STRELA_V2_MM_DTYPE_INT16 2")
+    print(f"#define STRELA_V2_MM_DTYPE_INT32 4")
+    print(f"#define STRELA_V2_MM_DTYPE {info['macro']}")
     print("")
     print(f"#define M {M}")
     print(f"#define K {K}")
     print(f"#define N {N}")
     print("")
-    print(f"typedef {in_ctype}  strela_mm_data_t;   /* matA, matB element type */")
-    print(f"typedef {acc_ctype} strela_mm_acc_t;    /* matC accumulator type */")
+    print(f"typedef {in_ctype}  strela_v2_mm_data_t;   /* matA, matB element type */")
+    print(f"typedef {acc_ctype} strela_v2_mm_acc_t;    /* matC accumulator type */")
     print("")
     print(f"/* Generated with mode={args.mode}, dtype={args.dtype}, "
           f"element range=[{lo},{hi}], result range=[{zmin},{zmax}] */")
     print("")
 
-    print_matrix_interleaved("strela_mm_data_t", "matA", M, K, X, "M*K")
+    print_matrix_interleaved("strela_v2_mm_data_t", "matA", M, K, X, "M*K")
     print("")
-    print_matrix_interleaved("strela_mm_data_t", "matB", K, N, Y, "K*N")
+    print_matrix_interleaved("strela_v2_mm_data_t", "matB", K, N, Y, "K*N")
     print("")
-    print_matrix("strela_mm_acc_t", "matC", M, N, S, "M*N")
+    print_matrix("strela_v2_mm_acc_t", "matC", M, N, S, "M*N")
     print("")
-    print_matrix("strela_mm_acc_t", "matC_expected", M, N, Z, "M*N")
+    print_matrix("strela_v2_mm_acc_t", "matC_expected", M, N, Z, "M*N")
 
 
 if __name__ == "__main__":
