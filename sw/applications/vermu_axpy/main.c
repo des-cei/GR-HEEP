@@ -49,6 +49,7 @@
 #define VLE(p, vl)        CONCAT(CONCAT(__riscv_vle, SEW), CONCAT(_v_i, CONCAT(SEW, m1)))(p, vl)
 #define VMACC(vy, a, vx, vl) CONCAT(__riscv_vmacc_vx_i, CONCAT(SEW, m1))(vy, a, vx, vl)
 #define VSE(p, vr, vl)    CONCAT(CONCAT(__riscv_vse, SEW), CONCAT(_v_i, CONCAT(SEW, m1)))(p, vr, vl)
+#define VMV_X_S(vr)       CONCAT(CONCAT(__riscv_vmv_x_s_i, SEW), CONCAT(m1_i, SEW))(vr)
 
 /* ------------------------------------------------------------------ */
 /* Input data: N random entries, generated at runtime                  */
@@ -92,13 +93,17 @@ static void init_buffers(void)
 
 static void axpy_vector(size_t n, I_T a, const I_T *x, I_T *y)
 {
+    VI_T vr;
     for (size_t vl; n > 0; n -= vl, x += vl, y += vl) {
         vl = VSETVL(n);
         VI_T vx = VLE(x, vl);
         VI_T vy = VLE(y, vl);
-        VI_T vr = VMACC(vy, a, vx, vl);
+        vr = VMACC(vy, a, vx, vl);
         VSE(y, vr, vl);
     }
+    // Drain the VPU before the CPU reads. Waits for writeback.
+    volatile I_T drain = VMV_X_S(vr);
+    (void)drain;
 }
 
 #pragma GCC push_options
@@ -162,7 +167,6 @@ int main(void)
     uint32_t scalar_cycles = read_cycles();
 
     // --- Vector --- 
-
     reset_cycles();
     axpy_vector(N, a, input, vector_y);
     uint32_t vector_cycles = read_cycles();    
