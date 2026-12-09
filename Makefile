@@ -42,10 +42,11 @@ OPENFPGALOADER      ?= openFPGALoader
 OPENFPGALOADER_FLAGS ?= --verify
 
 # VPU configuration (VPU_N_IPU also sets the number of external xbar masters in mcu-gen)
-VPU_DIR		:= $(ROOT_DIR)/hw/vendor/vermu
-VPU_VLEN	?= 128
-VPU_N_IPU	?= 4
-export VPU_VLEN VPU_N_IPU
+VPU_DIR		 := $(ROOT_DIR)/hw/vendor/vermu
+VPU_VLEN	 ?= 128
+VPU_N_IPU	 ?= 1
+VPU_N_RPORTS ?= 1
+export VPU_VLEN VPU_N_IPU VPU_N_RPORTS
 
 # X-HEEP mcu-gen configuration
 X_HEEP_CFG  		?= $(ROOT_DIR)/config/mcu-gen-config.py
@@ -145,8 +146,8 @@ app: gen-app-data
 ## Generate X-HEEP MCU files
 .PHONY: mcu-gen
 mcu-gen: | $(BUILD_DIR)/
-	@echo "### Generating VPU package (VPU_VLEN=$(VPU_VLEN), VPU_N_IPU=$(VPU_N_IPU))..."
-	$(MAKE) -C $(VPU_DIR) generate-vpu-pkg VPU_VLEN=$(VPU_VLEN) VPU_N_IPU=$(VPU_N_IPU)
+	@echo "### Generating VPU package (VPU_VLEN=$(VPU_VLEN), VPU_N_IPU=$(VPU_N_IPU), VPU_N_RPORTS=$(VPU_N_RPORTS))..."
+	$(MAKE) -C $(VPU_DIR) generate-vpu-pkg VPU_VLEN=$(VPU_VLEN) VPU_N_IPU=$(VPU_N_IPU) VPU_N_RPORTS=$(VPU_N_RPORTS)
 	@echo "### Building X-HEEP MCU for '$(TARGET)'..."
 	$(MAKE) -f $(XHEEP_MAKE) mcu-gen \
 		X_HEEP_CFG=$(realpath $(X_HEEP_CFG)) \
