@@ -56,7 +56,7 @@ def config():
 
     system.set_xif(
         CvXIf(
-            x_num_rs=2,
+            x_num_rs=3,
             x_id_width=4,
             x_mem_width=32,
             x_rfr_width=32,
@@ -70,17 +70,18 @@ def config():
     # - 2 x 32kiB firmware and data
     # - 2 x 16kiB interleaved banks
     memory_ss = MemorySS()
-    memory_ss.add_ram_banks([128] * 11)
-    # memory_ss.add_ram_banks_il(8, 64, "data_interleaved")
+    memory_ss.add_ram_banks([64] * 10)
+    n_ipu = int(os.environ.get("VPU_N_IPU", 4))
+    memory_ss.add_ram_banks_il( n_ipu, 512 // n_ipu, "data_interleaved")
     # Linker script sections
     memory_ss.add_linker_section(LinkerSection.by_size("code", 0, 0x0000E800))
     memory_ss.add_linker_section(LinkerSection("data", 0x0000E800, None))
-    # memory_ss.add_linker_section_for_banks(
-    #     "data_interleaved",
-    #     subsections=[LinkerSubsection("xheep_data_interleaved")],
-    #     interleaved=True,
-    #     il_group_name="data_interleaved",
-    # )
+    memory_ss.add_linker_section_for_banks(
+        "data_interleaved",
+        subsections=[LinkerSubsection("xheep_data_interleaved")],
+        interleaved=True,
+        il_group_name="data_interleaved",
+    )
     system.set_memory_ss(memory_ss)
 
     # Stack and heap sizes
