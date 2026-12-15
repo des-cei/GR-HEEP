@@ -16,7 +16,7 @@
 //   +verbose               extra messages
 //
 // VCD dump: while GPIO 6 is high the full gr_heep hierarchy is dumped to the current VCD
-// file; a rising edge on GPIO 7 opens a new file (dump1.vcd, dump2.vcd, ...). Driven from
+// file; a rising edge on GPIO 7 opens a new file (dump001.vcd, dump002.vcd, ...). Driven from
 // software with dump_on()/dump_off() (sw/external/lib/drivers/dump_vcd).
 
 module tb_top #(
@@ -224,7 +224,10 @@ module tb_top #(
 
   int vcd_file_idx = 0;
   int vcd_opened_idx = -1;
-  string vcd_filename = "dump0.vcd";
+  // QuestaSim's $fdump* tasks reject `string` variables: the file name must be a packed
+  // reg. Fixed width ("dumpNNN.vcd", 11 chars) so it has no leading NUL bytes.
+  localparam int VCD_NAME_LEN = 11;
+  reg [VCD_NAME_LEN*8-1:0] vcd_filename = "dump000.vcd";
   logic vcd_newfile_q = 1'b0;
   logic vcd_dumping = 1'b0;
   int dump_time_file;
@@ -239,7 +242,7 @@ module tb_top #(
       if (!vcd_dumping) begin
         if (vcd_newfile === 1'b1 && vcd_newfile_q !== 1'b1) begin
           vcd_file_idx++;
-          vcd_filename = $sformatf("dump%0d.vcd", vcd_file_idx);
+          $sformat(vcd_filename, "dump%03d.vcd", vcd_file_idx % 1000);
           $display("[TESTBENCH] %t - New VCD dump file: %s", $realtime, vcd_filename);
         end else if (vcd_trigger === 1'b1) begin
           vcd_dumping = 1'b1;
