@@ -48,8 +48,14 @@ filesets:
     - tb/testharness.sv
     file_type: systemVerilogSource
 
+  # QuestaSim testbench: loads the firmware (.srec) through JTAG
   tb-sv:
+    depend:
+    - pulp-platform.org::riscv_dbg_pkg
     files:
+    - tb/include/riscv_pkg.sv
+    - tb/include/srec_pkg.sv
+    - tb/include/jtag_pkg.sv
     - tb/tb_top.sv
     file_type: systemVerilogSource
 

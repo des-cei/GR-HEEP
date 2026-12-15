@@ -145,7 +145,7 @@ questasim-build-opt: questasim-build
 ## Launches the RTL simulation with the compiled firmware (`app` target) using
 ## the Questasim model previously built (`questasim-build` target).
 questasim-run: 
-	$(MAKE) -C $(QUESTASIM_DIR) run PLUSARGS="c firmware=../../../sw/build/main.hex"
+	$(MAKE) -C $(QUESTASIM_DIR) run PLUSARGS="c firmware=../../../sw/build/main.hex.srec"
 	@echo -e "\033[1m### DONE! Simulation finished. UART output:\033[0m"
 	@cat $(QUESTASIM_DIR)/uart0.log
 
@@ -153,14 +153,14 @@ questasim-run:
 .PHONY: questasim-run-app
 questasim-run-app:
 	$(MAKE) app
-	$(MAKE) -C $(QUESTASIM_DIR) run PLUSARGS="c firmware=../../../sw/build/main.hex"
+	$(MAKE) -C $(QUESTASIM_DIR) run PLUSARGS="c firmware=../../../sw/build/main.hex.srec"
 	@echo -e "\033[1m### DONE! Simulation finished. UART output:\033[0m"
 	@cat $(QUESTASIM_DIR)/uart0.log
 
 ## Launches the RTL simulation with the compiled firmware (`app` target) using
 ## the Questasim model with HDL optimized compilation previously built (`questasim-build-opt` target).
 questasim-run-opt: 
-	$(MAKE) -C $(QUESTASIM_DIR) run RUN_OPT=1 PLUSARGS="c firmware=../../../sw/build/main.hex"
+	$(MAKE) -C $(QUESTASIM_DIR) run RUN_OPT=1 PLUSARGS="c firmware=../../../sw/build/main.hex.srec"
 	@echo -e "\033[1m### DONE! Simulation finished. UART output:\033[0m"
 	@cat $(QUESTASIM_DIR)/uart0.log
 
@@ -168,14 +168,14 @@ questasim-run-opt:
 .PHONY: questasim-run-opt-app
 questasim-run-opt-app:
 	$(MAKE) app
-	$(MAKE) -C $(QUESTASIM_DIR) run RUN_OPT=1 PLUSARGS="c firmware=../../../sw/build/main.hex"
+	$(MAKE) -C $(QUESTASIM_DIR) run RUN_OPT=1 PLUSARGS="c firmware=../../../sw/build/main.hex.srec"
 	@echo -e "\033[1m### DONE! Simulation finished. UART output:\033[0m"
 	@cat $(QUESTASIM_DIR)/uart0.log
 
 .PHONY: questasim-run-app-gui
 questasim-run-app-gui:
 	$(MAKE) app
-	$(MAKE) -C $(QUESTASIM_DIR) run-gui RUN_OPT=1 PLUSARGS="c firmware=../../../sw/build/main.hex"
+	$(MAKE) -C $(QUESTASIM_DIR) run-gui RUN_OPT=1 PLUSARGS="c firmware=../../../sw/build/main.hex.srec"
 	@echo -e "\033[1m### DONE! Simulation finished. UART output:\033[0m"
 	@cat $(QUESTASIM_DIR)/uart0.log
 
