@@ -67,10 +67,10 @@ def config():
     )
 
     # Memory subsystem
-    # - 2 x 32kiB firmware and data
-    # - 2 x 16kiB interleaved banks
+# - 5 x 128 KiB contiguous banks (640 KiB): code and data
+# - VPU_N_IPU interleaved banks, 512 KiB in total: xheep_data_interleaved
     memory_ss = MemorySS()
-    memory_ss.add_ram_banks([64] * 10)
+    memory_ss.add_ram_banks([128] * 5)
     n_ipu = int(os.environ.get("VPU_N_IPU", 4))
     memory_ss.add_ram_banks_il( n_ipu, 512 // n_ipu, "data_interleaved")
     # Linker script sections

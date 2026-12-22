@@ -44,7 +44,7 @@ OPENFPGALOADER_FLAGS ?= --verify
 # VPU configuration (VPU_N_IPU also sets the number of external xbar masters in mcu-gen)
 VPU_DIR		 := $(ROOT_DIR)/hw/vendor/vermu
 VPU_VLEN	 ?= 128
-VPU_N_IPU	 ?= 1
+VPU_N_IPU	 ?= 2
 VPU_N_RPORTS ?= 1
 export VPU_VLEN VPU_N_IPU VPU_N_RPORTS
 

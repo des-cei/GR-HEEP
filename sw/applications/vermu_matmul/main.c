@@ -57,6 +57,7 @@ static I_T *result_rows[N];
 /* ------------------------- */
 /* matmul scalar functions   */
 /* ------------------------- */
+#pragma GCC optimize ("O3", "no-tree-vectorize")
 void matmul_scalar32(int32_t **a, int32_t **b_t, int32_t **c, int n, int m, int o) {
     for (int i = 0; i < n; ++i){
         for (int j = 0; j < m; ++j) {
@@ -67,6 +68,7 @@ void matmul_scalar32(int32_t **a, int32_t **b_t, int32_t **c, int n, int m, int 
     }
 }
 
+#pragma GCC optimize ("O3", "no-tree-vectorize")
 void matmul_scalar16(int16_t **a, int16_t **b_t, int16_t **c, int n, int m, int o) {
     for (int i = 0; i < n; ++i)
         for (int j = 0; j < m; ++j) {
@@ -76,6 +78,7 @@ void matmul_scalar16(int16_t **a, int16_t **b_t, int16_t **c, int n, int m, int 
             }
 }
 
+#pragma GCC optimize ("O3", "no-tree-vectorize")
 void matmul_scalar8(int8_t **a, int8_t **b_t, int8_t **c, int n, int m, int o) {
     for (int i = 0; i < n; ++i)
         for (int j = 0; j < m; ++j) {
